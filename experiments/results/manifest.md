@@ -1,10 +1,10 @@
 # 实验结果清单（自动生成）
 
-- 生成时间：2026-10-25T14:40:45+08:00
+- 生成时间：2026-10-25T14:51:21+08:00
 - Python：3.11.9（Windows-10-10.0.26200-SP0）
-- git：`44768bf`（分支 master，未跟踪文件 0 个）
+- git：`4cd4307`（分支 master，未跟踪文件 7 个）
 - 冻结配置：`experiments/configs/primary.yaml`（SHA-256 `fad45b12ead8`）
-- 产物数量：46
+- 产物数量：50
 
 ## 复现命令
 
@@ -22,9 +22,13 @@
 | `experiments/results/baseline_per_horizon.csv` | 3.2 | `c045eabfed43b6e6` | 2026-10-25T12:56:44+08:00 |
 | `experiments/results/bootstrap_ci.csv` | 1.7 | `c6d33dee4f306904` | 2026-10-25T13:48:21+08:00 |
 | `experiments/results/calibration_tables_test.csv` | 3.9 | `21af22bf42a762da` | 2026-10-25T13:48:21+08:00 |
+| `experiments/results/calibration_v2_by_hour.csv` | 2.9 | `1df4b76342467e9c` | 2026-10-25T14:50:38+08:00 |
+| `experiments/results/calibration_v2_comparison.csv` | 1.3 | `1be8f522279f323d` | 2026-10-25T14:50:38+08:00 |
+| `experiments/results/calibration_v2_meta.json` | 2.8 | `d9453ec4be5d08d6` | 2026-10-25T14:50:38+08:00 |
+| `experiments/results/calibration_v2_per_horizon.csv` | 7.6 | `f4227c02518de0a7` | 2026-10-25T14:50:38+08:00 |
 | `experiments/results/coverage_results.csv` | 0.7 | `70eb7d0caa3cdee0` | 2026-10-25T13:48:21+08:00 |
 | `experiments/results/drift_runs_test.csv` | 0.6 | `7457b6ed7300ff3b` | 2026-10-25T13:48:50+08:00 |
-| `experiments/results/failure_analysis.md` | 12.7 | `bbb6ecdb2b790a4b` | 2026-10-25T14:03:19+08:00 |
+| `experiments/results/failure_analysis.md` | 14.0 | `d2412d2b1217e89a` | 2026-10-25T14:51:10+08:00 |
 | `experiments/results/hypotheses_final.json` | 2.3 | `2dc1bd7ae79016be` | 2026-10-25T13:48:50+08:00 |
 | `experiments/results/main_results.csv` | 0.6 | `54330b68a0957ed0` | 2026-10-25T13:48:21+08:00 |
 | `experiments/results/paired_diff.csv` | 0.5 | `245b310f8f57cc2f` | 2026-10-25T13:48:21+08:00 |

@@ -109,6 +109,7 @@ curl.exe -X POST http://127.0.0.1:8000/api/forecasts -H "Content-Type: applicati
 | `scripts/run_w3.py` | 滚动评估、校准分段、配对 bootstrap |
 | `scripts/run_w5.py` | 校准 + 漂移回放 + 假设预览 |
 | `scripts/run_w6.py` | **冻结测试段主实验**（会解锁测试段，只允许按预注册流程运行） |
+| `scripts/run_calibration_v2.py` | 相位对齐校准的 post-hoc 对照（逐小时起点 + 按目标钟点分桶），不替换 W6 结论 |
 | `scripts/w7_smoke.py` | 端到端回归冒烟：注册 → 预测 → 导出 → 校准 → 监测，结果写入 `experiments/results/w7_smoke_report.json` |
 
 单元测试：

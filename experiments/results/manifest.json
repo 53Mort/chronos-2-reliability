@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "project": "chronos-reliability-system",
-  "generated_at": "2026-10-25T14:40:45+08:00",
+  "generated_at": "2026-10-25T14:51:21+08:00",
   "environment": {
     "python": "3.11.9",
     "executable": "C:\\Users\\Administrator\\Desktop\\Chronos-2\\.venv\\Scripts\\python.exe",
@@ -19,10 +19,10 @@
   },
   "git": {
     "branch": "master",
-    "commit": "44768bf",
+    "commit": "4cd4307",
     "commit_available": true,
     "staged_files": 0,
-    "untracked_files": 0,
+    "untracked_files": 7,
     "reason": null,
     "warnings": []
   },
@@ -77,6 +77,7 @@
     "w3",
     "w5",
     "w6",
+    "cal_v2",
     "w7",
     "tests"
   ],
@@ -106,6 +107,30 @@
       "modified_at": "2026-10-25T13:48:21+08:00"
     },
     {
+      "path": "experiments/results/calibration_v2_by_hour.csv",
+      "bytes": 2999,
+      "sha256": "1df4b76342467e9ce9f5beb5f4c74132d87a8e5134a38c05f745f95d635e6ad7",
+      "modified_at": "2026-10-25T14:50:38+08:00"
+    },
+    {
+      "path": "experiments/results/calibration_v2_comparison.csv",
+      "bytes": 1311,
+      "sha256": "1be8f522279f323d327476e4922dda3461d187a72cdeef9d806422152d044c2c",
+      "modified_at": "2026-10-25T14:50:38+08:00"
+    },
+    {
+      "path": "experiments/results/calibration_v2_meta.json",
+      "bytes": 2833,
+      "sha256": "d9453ec4be5d08d6a04a19fc70fa5a089392f8438c9531bf4eac67f153221038",
+      "modified_at": "2026-10-25T14:50:38+08:00"
+    },
+    {
+      "path": "experiments/results/calibration_v2_per_horizon.csv",
+      "bytes": 7789,
+      "sha256": "f4227c02518de0a7e4a92c727399302cb59c7205b5a5dec92ebc6c805e78164c",
+      "modified_at": "2026-10-25T14:50:38+08:00"
+    },
+    {
       "path": "experiments/results/coverage_results.csv",
       "bytes": 741,
       "sha256": "70eb7d0caa3cdee08b3b432a46bea5b023ecaca0f8081bce92c167c0922f79d4",
@@ -119,9 +144,9 @@
     },
     {
       "path": "experiments/results/failure_analysis.md",
-      "bytes": 12981,
-      "sha256": "bbb6ecdb2b790a4b582d979f2c32143b1a68b8dc04f580957e6d06217f98b4ca",
-      "modified_at": "2026-10-25T14:03:19+08:00"
+      "bytes": 14365,
+      "sha256": "d2412d2b1217e89a59c2a65caa8f951f7217de81ed333f01a0de8dc3b50087db",
+      "modified_at": "2026-10-25T14:51:10+08:00"
     },
     {
       "path": "experiments/results/hypotheses_final.json",
