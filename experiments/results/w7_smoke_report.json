@@ -1,0 +1,65 @@
+{
+  "stage": "W7",
+  "kind": "end_to_end_regression_smoke",
+  "ran_at": "2026-10-25T14:34:59+08:00",
+  "base_url": "http://127.0.0.1:8012",
+  "steps": [
+    {
+      "step": "启动服务并健康检查",
+      "ok": true,
+      "detail": "GET /api/health → 200",
+      "elapsed_s": 3.04
+    },
+    {
+      "step": "总览阶段状态",
+      "ok": true,
+      "detail": "stages=['dataset', 'preprocess', 'inference', 'calibration', 'monitoring']",
+      "elapsed_s": 0.01
+    },
+    {
+      "step": "注册样例数据集",
+      "ok": true,
+      "detail": "dataset_id=1 样例已存在",
+      "elapsed_s": 0.01
+    },
+    {
+      "step": "创建预测任务",
+      "ok": true,
+      "detail": "forecast_id=3 status=completed points=24 MAE=0.7797",
+      "elapsed_s": 8.42
+    },
+    {
+      "step": "导出 CSV",
+      "ok": true,
+      "detail": "25 行（含表头）",
+      "elapsed_s": 0.01
+    },
+    {
+      "step": "校准结果接口",
+      "ok": true,
+      "detail": "scope=frozen_test_segment combo=household_h24 H1=supported",
+      "elapsed_s": 0.01
+    },
+    {
+      "step": "监测事件接口",
+      "ok": true,
+      "detail": "15 条",
+      "elapsed_s": 0.02
+    },
+    {
+      "step": "漂移回放接口",
+      "ok": true,
+      "detail": "available=True",
+      "elapsed_s": 0.01
+    },
+    {
+      "step": "预测后阶段状态",
+      "ok": true,
+      "detail": "inference=ok（3 个任务全部完成）",
+      "elapsed_s": 0.0
+    }
+  ],
+  "passed": 9,
+  "total": 9,
+  "ok": true
+}
