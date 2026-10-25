@@ -1,0 +1,7 @@
+contrast,metric,point,lo,hi,n_resamples,combo
+Chronos2 - SeasonalNaive,mae,-0.1401,-0.1569,-0.1248,1000,household_h24
+Chronos2 - HistGradientBoosting,mae,-0.0469,-0.057,-0.0362,1000,household_h24
+Chronos2 - SeasonalNaive,mae,-0.1358,-0.1573,-0.1139,1000,household_h48
+Chronos2 - HistGradientBoosting,mae,-0.0408,-0.0524,-0.0291,1000,household_h48
+Chronos2 - SeasonalNaive,mae,-357.8001,-401.2839,-312.7766,1000,metro_h24
+Chronos2 - HistGradientBoosting,mae,-41.6286,-56.9813,-26.3804,1000,metro_h24

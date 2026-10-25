@@ -1,0 +1,41 @@
+{
+  "stage": "W6",
+  "test_segment_used": true,
+  "unlocked_at": "2026-10-25T13:41:33+08:00",
+  "purpose": "预注册主实验：三个数据集×步长组合",
+  "policy": "运行后不得根据结果调整主配置、数据范围、指标定义或判定阈值",
+  "chronos_config": {
+    "model_id": "amazon/chronos-2",
+    "context_length": 2048,
+    "batch_size": 32,
+    "quantile_levels": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "device": "cuda"
+  },
+  "combos": [
+    "household_h24",
+    "household_h48",
+    "metro_h24"
+  ],
+  "n_resamples": 1000,
+  "results": [
+    {
+      "combo": "household_h24",
+      "n_origins": 275,
+      "n_points": 6600
+    },
+    {
+      "combo": "household_h48",
+      "n_origins": 136,
+      "n_points": 6528
+    },
+    {
+      "combo": "metro_h24",
+      "n_origins": 231,
+      "n_points": 5544
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+model,segment,mae,rmse,n_points,coverage,width_mean,pinball_mean,combo
+Chronos2,test,0.3913,0.5842,6600,0.8242,1.5894,0.102,household_h24
+SeasonalNaive,test,0.5314,0.7875,6600,,,,household_h24
+HistGradientBoosting,test,0.4382,0.6054,6600,,,,household_h24
+Chronos2,test,0.4049,0.6046,6528,0.8315,1.6482,0.1058,household_h48
+SeasonalNaive,test,0.5407,0.8028,6528,,,,household_h48
+HistGradientBoosting,test,0.4457,0.6189,6528,,,,household_h48
+Chronos2,test,198.8423,360.5425,5544,0.8268,658.1881,57.0834,metro_h24
+SeasonalNaive,test,556.6424,1027.7334,5544,,,,metro_h24
+HistGradientBoosting,test,240.4708,411.1303,5544,,,,metro_h24

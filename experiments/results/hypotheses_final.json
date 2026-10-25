@@ -1,0 +1,86 @@
+{
+  "evidence_scope": "frozen_test_segment",
+  "evaluated_at": "2026-10-25T13:41:33+08:00",
+  "H1": {
+    "hypothesis": "H1",
+    "status": "supported",
+    "observed": {
+      "coverage_raw": 0.8242
+    },
+    "rule": "主配置测试集原始 90% 区间覆盖率 < 0.85",
+    "ci": [
+      0.8111,
+      0.837
+    ]
+  },
+  "H2": {
+    "hypothesis": "H2",
+    "status": "supported",
+    "reason": "2/3 个可评估组合满足单组合条件（需 2 个）",
+    "combos": [
+      {
+        "name": "household_h24",
+        "assessable": true,
+        "gap_reduction": 0.7203,
+        "width_increase": 0.0428,
+        "success": true
+      },
+      {
+        "name": "household_h48",
+        "assessable": true,
+        "gap_reduction": 0.9679,
+        "width_increase": 0.074,
+        "success": true
+      },
+      {
+        "name": "metro_h24",
+        "assessable": true,
+        "gap_reduction": 0.974,
+        "width_increase": 0.2983,
+        "success": false
+      }
+    ]
+  },
+  "H3": {
+    "hypothesis": "H3",
+    "status": "not_supported",
+    "reason": "1/3 个场景满足 L1 比 L2 提前 ≥ 12 步（需 2 个）",
+    "scenarios": [
+      {
+        "scenario": "均值上移",
+        "repeats": 3,
+        "l1_detected": 3,
+        "l2_detected": 3,
+        "l1_median_steps": 24.0,
+        "l2_median_steps": 24.0,
+        "advance_steps": 0.0,
+        "success": false
+      },
+      {
+        "scenario": "方差增大",
+        "repeats": 3,
+        "l1_detected": 3,
+        "l2_detected": 3,
+        "l1_median_steps": 24.0,
+        "l2_median_steps": 72.0,
+        "advance_steps": 48.0,
+        "success": true
+      },
+      {
+        "scenario": "均值+方差同时变化",
+        "repeats": 3,
+        "l1_detected": 3,
+        "l2_detected": 3,
+        "l1_median_steps": 24.0,
+        "l2_median_steps": 24.0,
+        "advance_steps": 0.0,
+        "success": false
+      }
+    ]
+  },
+  "notes": [
+    "H1/H2 使用点估计按预注册阈值判定，同时报告 95% block bootstrap 区间",
+    "H2 只对原始覆盖率 < 0.85 的组合评估；可评估组合不足 2 个时按规则标记 undetermined",
+    "H3 在测试流的合成漂移上评估，注入点与幅度在运行前固定"
+  ]
+}
