@@ -1,10 +1,10 @@
 {
   "manifest_version": 1,
   "project": "chronos-reliability-system",
-  "generated_at": "2026-10-25T15:06:43+08:00",
+  "generated_at": "2026-10-25T17:06:29+08:00",
   "environment": {
     "python": "3.11.9",
-    "executable": "C:\\Users\\Administrator\\Desktop\\Chronos-2\\.venv\\Scripts\\python.exe",
+    "executable": ".venv/Scripts/python.exe",
     "platform": "Windows-10-10.0.26200-SP0",
     "packages": {
       "torch": "2.5.1+cu121",
@@ -19,10 +19,10 @@
   },
   "git": {
     "branch": "master",
-    "commit": "dfda467",
+    "commit": "77a3933",
     "commit_available": true,
     "staged_files": 0,
-    "untracked_files": 2,
+    "untracked_files": 0,
     "reason": null,
     "warnings": []
   },
