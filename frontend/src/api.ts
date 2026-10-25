@@ -1,0 +1,223 @@
+export interface Dataset {
+  id: number
+  name: string
+  path: string
+  target: string
+  n_rows: number
+  start_ts: string
+  end_ts: string
+  default_origin_ts: string | null
+  created_at: string
+}
+
+export interface Point {
+  horizon_h: number
+  target_ts: string
+  y_pred: number
+  q05: number
+  q50: number
+  q95: number
+  actual_value: number | null
+  status: string
+}
+
+export interface ContextPoint {
+  timestamp: string
+  y: number
+}
+
+export interface Metrics {
+  mae: number
+  rmse: number
+  coverage?: number
+  width_mean?: number
+  pinball_mean?: number
+  n_points: number
+}
+
+export interface ForecastPayload {
+  id: number
+  dataset_id: number
+  dataset_name: string
+  model: string
+  horizon: number
+  origin_ts: string
+  status: string
+  created_at: string
+  finished_at: string | null
+  metrics: Metrics | null
+  error: string | null
+  context: ContextPoint[]
+  points: Point[]
+}
+
+export interface ForecastListItem {
+  id: number
+  dataset_id: number
+  dataset_name: string
+  model: string
+  horizon: number
+  origin_ts: string
+  status: string
+  created_at: string
+  metrics: Metrics | null
+}
+
+export type StageStatus = 'ok' | 'warn' | 'error' | 'idle'
+
+export interface Stage {
+  key: string
+  label: string
+  status: StageStatus
+  detail: string
+}
+
+export interface Summary {
+  datasets: number
+  forecasts: number
+  completed: number
+  failed: number
+  monitoring_events: number
+  last_forecast: { id: number; model: string; status: string; created_at: string } | null
+  model: { id: string; context_length: number; device: string }
+  stages: Stage[]
+}
+
+export interface CalibrationRow {
+  stage: string
+  coverage: number
+  coverage_lo: number
+  coverage_hi: number
+  width: number
+  width_lo: number
+  width_hi: number
+  coverage_gap: number
+  gap_reduction: number
+  width_increase: number
+  pinball?: number
+  n_points: number
+}
+
+export interface HorizonCalibration {
+  horizon: number
+  n_cal: number
+  k: number
+  q: number
+  sufficient: boolean
+  enough_for_stable: boolean
+}
+
+export interface HypothesisVerdict {
+  hypothesis: string
+  status: string
+  reason?: string
+  rule?: string
+  observed?: { coverage_raw: number }
+  ci?: [number, number]
+  combos?: {
+    name: string
+    assessable: boolean
+    gap_reduction?: number
+    width_increase?: number
+    success?: boolean
+  }[]
+}
+
+export interface CalibrationResponse {
+  available: boolean
+  reason?: string
+  evidence_scope?: string
+  combo?: string
+  dataset?: string
+  horizon?: number
+  n_origins?: number
+  n_points?: number
+  unlocked_at?: string
+  summary?: CalibrationRow[]
+  per_horizon?: HorizonCalibration[]
+  insufficient_horizons?: number
+  n_cal_median?: number
+  hypotheses?: { H1?: HypothesisVerdict; H2?: HypothesisVerdict; H3?: HypothesisVerdict } | null
+}
+
+export interface MonitoringEvent {
+  id: number
+  layer: string
+  scenario: string
+  event_ts: string | null
+  statistic: number | null
+  threshold: number | null
+  latency_steps: number | null
+  detail: string | null
+  created_at: string
+}
+
+export interface DriftRow {
+  scenario: string
+  repeats: number
+  l1_detected: number
+  l2_detected: number
+  l1_median_steps: number | null
+  l2_median_steps: number | null
+  l1_false_alarm_mean: number
+  l2_false_alarm_mean: number
+}
+
+export interface HypothesisStatus {
+  hypothesis: string
+  status: string
+  reason?: string
+  evidence?: string
+}
+
+export interface DriftResponse {
+  available: boolean
+  reason?: string
+  evidence_scope?: string
+  summary?: DriftRow[]
+  runs?: Record<string, unknown>[]
+  hypotheses?: Record<string, unknown> | null
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(path, init)
+  if (!res.ok) {
+    let detail = `HTTP ${res.status}`
+    try {
+      const body = await res.json()
+      detail = body.detail ?? detail
+    } catch {
+      /* 保留默认错误信息 */
+    }
+    throw new Error(detail)
+  }
+  return (await res.json()) as T
+}
+
+export const api = {
+  summary: () => request<Summary>('/api/summary'),
+  datasets: () => request<{ items: Dataset[] }>('/api/datasets'),
+  registerSample: () =>
+    request<{ id: number; message: string }>('/api/datasets/register-sample', { method: 'POST' }),
+  upload: (file: File) => {
+    const form = new FormData()
+    form.append('file', file)
+    return request<{ id: number; rows: number; message: string }>('/api/datasets/upload', {
+      method: 'POST',
+      body: form,
+    })
+  },
+  createForecast: (dataset_id: number, horizon: number, origin_ts?: string) =>
+    request<ForecastPayload>('/api/forecasts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dataset_id, horizon, origin_ts: origin_ts || null }),
+    }),
+  forecast: (id: number) => request<ForecastPayload>(`/api/forecasts/${id}`),
+  forecasts: (limit = 50) => request<{ items: ForecastListItem[] }>(`/api/forecasts?limit=${limit}`),
+  exportUrl: (id: number) => `/api/exports/${id}`,
+  calibration: () => request<CalibrationResponse>('/api/calibration'),
+  drift: () => request<DriftResponse>('/api/monitoring/drift'),
+  events: (limit = 200) =>
+    request<{ items: MonitoringEvent[] }>(`/api/monitoring/events?limit=${limit}`),
+}
