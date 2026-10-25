@@ -1,0 +1,80 @@
+# 预注册主实验配置（首次主实验前冻结，不得因结果不理想而修改）
+# 对应方案文档 7.2 节；本文件是"预注册"的物理载体。
+version: 1
+frozen: false          # 完成 W3 首次主实验前改为 true，并记录 git commit
+
+datasets:
+  - name: household_hourly
+    path: data/interim/household_hourly.parquet
+    time_col: timestamp
+    target: Global_active_power
+    freq: 1h
+    role: primary          # 唯一主配置数据
+  - name: metro_traffic_hourly
+    path: data/interim/metro_hourly.parquet
+    time_col: timestamp
+    target: traffic_volume
+    freq: 1h
+    role: secondary
+
+# 三个预注册组合；Household/H=24 是唯一主配置
+configs:
+  - id: household_h24
+    dataset: household_hourly
+    horizon: 24
+    role: primary
+  - id: household_h48
+    dataset: household_hourly
+    horizon: 48
+    role: secondary
+  - id: metro_h24
+    dataset: metro_traffic_hourly
+    horizon: 24
+    role: secondary
+
+# 时间切分比例（按时间顺序），实际边界由 splits.json 记录
+splits:
+  train: 0.50
+  val: 0.15
+  cal: 0.15
+  test: 0.20
+origin_stride: horizon     # 预测起点步长 = H，不重叠，避免同一样本重复计权
+
+model:
+  id: amazon/chronos-2
+  context_length: 1024
+  quantiles: [0.05, 0.95]
+  point: median            # 0.5 分位数
+  device: cuda
+  batch_size: 32
+  version: null            # 由 scripts/w1_smoke.py 记录实际加载版本
+
+coverage_nominal: 0.90
+calibration:
+  method: static_nonneg    # 非负分数扩张，仅补救覆盖不足
+  min_cal_origins: 100     # 工程门槛，非理论保证
+  alpha: 0.10
+
+bootstrap:
+  method: moving_block
+  block_unit: origin       # 以预测起点为块，块内包含该起点的全部 horizon
+  n_resamples: 1000
+  ci: 0.95
+  block_sensitivity: [0.5, 2.0]
+
+hypotheses:
+  h1:
+    coverage_raw_below: 0.85
+  h2:
+    min_relative_gap_reduction: 0.50
+    max_width_increase: 0.25
+    min_assessable_configs: 2
+  h3:
+    drift_scenarios: [mean_shift, variance_shift, both]
+    min_earlier_fraction: 0.6667
+    min_lead_steps_ratio: 0.5      # H/2
+    false_positive_budget: 0.05
+
+monitoring:
+  l1_window: 72
+  l2_window: 72
