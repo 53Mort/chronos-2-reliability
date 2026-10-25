@@ -42,6 +42,16 @@ def model_comparison(combo: str = "household_h24"):
         ["model", "mae", "rmse", "n_points", "coverage", "width_mean", "pinball_mean"]
     ].rename(columns={"width_mean": "width"})
 
+    per_horizon: list[dict] = []
+    ph_path = OUT / "per_horizon_test.csv"
+    if ph_path.exists():
+        ph = pd.read_csv(ph_path)
+        ph = ph[ph["combo"] == combo]
+        if not ph.empty:
+            per_horizon = _records(
+                ph[["model", "horizon", "mae", "rmse", "coverage", "width_mean", "pinball_mean"]]
+            )
+
     dataset, _, horizon = combo.rpartition("_h")
     return {
         "available": True,
@@ -52,4 +62,5 @@ def model_comparison(combo: str = "household_h24"):
         "horizon": int(horizon),
         "models": _records(models),
         "paired_diff": _records(diffs) if not diffs.empty else [],
+        "per_horizon": per_horizon,
     }

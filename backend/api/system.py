@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from fastapi import APIRouter
@@ -77,3 +78,26 @@ def summary():
     }
     data["stages"] = _stages(data)
     return data
+
+
+@router.get("/settings")
+def settings():
+    """只读的系统配置：模型冻结参数、路径、切分摘要。"""
+    splits = None
+    splits_path = ROOT / "experiments" / "configs" / "splits.json"
+    if splits_path.exists():
+        splits = json.loads(splits_path.read_text(encoding="utf-8"))
+    return {
+        "version": "0.4.0",
+        "model": forecasting.FROZEN,
+        "paths": {
+            "database": str(db.DB_PATH),
+            "results": str(RESULTS),
+            "configs": str(ROOT / "experiments" / "configs"),
+        },
+        "splits": splits,
+        "policy": {
+            "test_segment": "测试段只在 W6 一次性解锁，之后不得据此调参",
+            "calibration": "阈值只来自校准段，逐 horizon 独立",
+        },
+    }

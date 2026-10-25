@@ -53,6 +53,58 @@ def register_sample():
     return {"id": dataset_id, "message": "样例注册成功"}
 
 
+@router.get("/{dataset_id}/preview")
+def preview(dataset_id: int, limit: int = 200):
+    """数据预览 + 质量检查（直接读 parquet，不参与任何模型推理）。"""
+    ds = db.get_dataset(dataset_id)
+    if ds is None:
+        raise HTTPException(404, f"数据集 {dataset_id} 不存在")
+    path = Path(ds["path"])
+    if not path.exists():
+        raise HTTPException(400, f"数据文件不存在：{path}")
+
+    df = pd.read_parquet(path).sort_values("timestamp").reset_index(drop=True)
+    ts = pd.to_datetime(df["timestamp"])
+    y = pd.to_numeric(df["y"], errors="coerce")
+
+    deltas = ts.diff().dropna().dt.total_seconds() / 3600.0
+    freq = float(deltas.median()) if len(deltas) else 1.0
+    span_hours = float((ts.iloc[-1] - ts.iloc[0]).total_seconds() / 3600.0) if len(ts) > 1 else 0.0
+    expected = span_hours / freq + 1 if freq > 0 else len(df)
+    continuity = min(1.0, len(df) / expected) if expected > 0 else 1.0
+    imputed = float(df["is_imputed"].mean()) if "is_imputed" in df else 0.0
+
+    tail = df.tail(limit)
+    points = [
+        {
+            "timestamp": str(t),
+            "y": (float(v) if pd.notna(v) else None),
+            "is_imputed": bool(im) if "is_imputed" in df else False,
+        }
+        for t, v, im in zip(
+            tail["timestamp"], tail["y"], tail["is_imputed"] if "is_imputed" in df else [False] * len(tail)
+        )
+    ]
+
+    return {
+        "available": True,
+        "id": ds["id"],
+        "name": ds["name"],
+        "target": ds["target"],
+        "points": points,
+        "quality": {
+            "rows": int(len(df)),
+            "span_hours": round(span_hours, 1),
+            "frequency_hours": round(freq, 2),
+            "continuity": round(continuity, 4),
+            "duplicates": int(ts.duplicated().sum()),
+            "missing_ratio": round(float(y.isna().mean()), 6),
+            "imputed_ratio": round(imputed, 6),
+            "series": 1,
+        },
+    }
+
+
 @router.post("/upload")
 async def upload(file: UploadFile = File(...)):
     """上传 CSV：需包含 timestamp 与 y（或 target / Global_active_power）两列。"""

@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import time
 from pathlib import Path
 
 import numpy as np
@@ -48,12 +49,15 @@ def run_forecast(dataset_id: int, horizon: int = 24, origin_ts: str | None = Non
         dataset_id, forecasting.FROZEN["model_id"], horizon, str(ts.iloc[origin_idx])
     )
     try:
+        started = time.perf_counter()
         pred = forecasting.chronos_predict(y, ts, [origin_idx], horizon)
+        elapsed = round(time.perf_counter() - started, 2)
         actual = y[origin_idx + 1 : origin_idx + 1 + horizon]
         mask = np.isfinite(actual)[None, :]
         metrics = evaluation.score_arrays(
             actual[None, :], pred["point"], mask, pred["q05"], pred["q95"], pred["q50"]
         )
+        metrics["elapsed_s"] = elapsed
 
         points = []
         for h in range(horizon):

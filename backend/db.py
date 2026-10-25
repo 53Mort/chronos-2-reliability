@@ -226,6 +226,21 @@ def summary() -> dict:
         last = conn.execute(
             "SELECT id, model, status, created_at FROM forecasts ORDER BY id DESC LIMIT 1"
         ).fetchone()
+        daily = conn.execute(
+            """SELECT substr(created_at, 1, 10) AS date,
+                      SUM(CASE WHEN status='completed' THEN 1 ELSE 0 END) AS completed,
+                      SUM(CASE WHEN status='failed' THEN 1 ELSE 0 END) AS failed
+               FROM forecasts GROUP BY date ORDER BY date DESC LIMIT 7"""
+        ).fetchall()
+        metric_rows = conn.execute(
+            "SELECT metrics_json FROM forecasts WHERE status='completed' AND metrics_json IS NOT NULL"
+        ).fetchall()
+
+    metrics = [json.loads(r["metrics_json"]) for r in metric_rows]
+    avg_mae = _mean([m.get("mae") for m in metrics])
+    avg_pinball = _mean([m.get("pinball_mean") for m in metrics])
+    avg_coverage = _mean([m.get("coverage") for m in metrics])
+
     return {
         "datasets": n_ds,
         "forecasts": n_fc,
@@ -233,4 +248,13 @@ def summary() -> dict:
         "failed": n_fail,
         "monitoring_events": n_events,
         "last_forecast": dict(last) if last else None,
+        "daily": [dict(r) for r in reversed(daily)],
+        "avg_mae": avg_mae,
+        "avg_pinball": avg_pinball,
+        "avg_coverage": avg_coverage,
     }
+
+
+def _mean(values: list) -> float | None:
+    nums = [float(v) for v in values if v is not None]
+    return round(sum(nums) / len(nums), 4) if nums else None

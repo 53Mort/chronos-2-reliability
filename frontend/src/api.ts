@@ -32,6 +32,7 @@ export interface Metrics {
   coverage?: number
   width_mean?: number
   pinball_mean?: number
+  elapsed_s?: number
   n_points: number
 }
 
@@ -79,8 +80,58 @@ export interface Summary {
   failed: number
   monitoring_events: number
   last_forecast: { id: number; model: string; status: string; created_at: string } | null
+  daily: { date: string; completed: number; failed: number }[]
+  avg_mae: number | null
+  avg_pinball: number | null
+  avg_coverage: number | null
   model: { id: string; context_length: number; device: string }
   stages: Stage[]
+}
+
+export interface PreviewPoint {
+  timestamp: string
+  y: number | null
+  is_imputed: boolean
+}
+
+export interface DatasetQuality {
+  rows: number
+  span_hours: number
+  frequency_hours: number
+  continuity: number
+  duplicates: number
+  missing_ratio: number
+  imputed_ratio: number
+  series: number
+}
+
+export interface DatasetPreview {
+  available: boolean
+  id: number
+  name: string
+  target: string
+  points: PreviewPoint[]
+  quality: DatasetQuality
+}
+
+export interface SettingsResponse {
+  version: string
+  model: {
+    model_id: string
+    context_length: number
+    batch_size: number
+    quantile_levels: number[]
+    device: string
+  }
+  paths: { database: string; results: string; configs: string }
+  splits: {
+    target: string
+    frequency: string
+    ratios: Record<string, number>
+    n_rows: number
+    segments: Record<string, { n_rows: number; start_ts: string; end_ts: string; n_imputed: number }>
+  }
+  policy: Record<string, string>
 }
 
 export interface CalibrationRow {
@@ -185,6 +236,17 @@ export interface ModelComparisonResponse {
   horizon?: number
   models?: ModelRow[]
   paired_diff?: PairedDiff[]
+  per_horizon?: PerHorizonRow[]
+}
+
+export interface PerHorizonRow {
+  model: string
+  horizon: number
+  mae: number
+  rmse: number
+  coverage: number | null
+  width_mean: number | null
+  pinball_mean: number | null
 }
 
 export interface MonitoringEvent {
@@ -201,13 +263,23 @@ export interface MonitoringEvent {
 
 export interface DriftRow {
   scenario: string
-  repeats: number
-  l1_detected: number
-  l2_detected: number
-  l1_median_steps: number | null
-  l2_median_steps: number | null
-  l1_false_alarm_mean: number
-  l2_false_alarm_mean: number
+  variant?: string
+  n_injections?: number
+  l1_detect_rate?: number
+  l1_median_latency_h?: number | null
+  l1_p90_latency_h?: number | null
+  l1_within_12h_rate?: number
+  l1_median_fpr?: number
+  l2_detect_rate?: number
+  l2_median_latency_h?: number | null
+  median_lead_h_both_detected?: number | null
+  repeats?: number
+  l1_detected?: number
+  l2_detected?: number
+  l1_median_steps?: number | null
+  l2_median_steps?: number | null
+  l1_false_alarm_mean?: number
+  l2_false_alarm_mean?: number
 }
 
 export interface HypothesisStatus {
@@ -221,6 +293,9 @@ export interface DriftResponse {
   available: boolean
   reason?: string
   evidence_scope?: string
+  method?: string
+  primary_variant?: string
+  variants?: string[]
   summary?: DriftRow[]
   runs?: Record<string, unknown>[]
   hypotheses?: Record<string, unknown> | null
@@ -244,6 +319,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   summary: () => request<Summary>('/api/summary'),
   datasets: () => request<{ items: Dataset[] }>('/api/datasets'),
+  preview: (id: number, limit = 200) =>
+    request<DatasetPreview>(`/api/datasets/${id}/preview?limit=${limit}`),
+  settings: () => request<SettingsResponse>('/api/settings'),
   registerSample: () =>
     request<{ id: number; message: string }>('/api/datasets/register-sample', { method: 'POST' }),
   upload: (file: File) => {

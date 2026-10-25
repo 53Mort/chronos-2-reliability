@@ -153,15 +153,35 @@ def calibration_fit(dataset: str = "household", horizon: int = 24):
 
 @router.get("/monitoring/drift")
 def drift_summary():
+    """优先返回 monitoring_v2（小时级、10 注入点、H3'），缺失时回退 W5 预演。"""
+    v2_summary = OUT / "monitoring_v2_summary.csv"
+    if v2_summary.exists():
+        runs_path = OUT / "monitoring_v2_runs.csv"
+        hypothesis_path = OUT / "monitoring_v2_hypothesis.json"
+        summary = pd.read_csv(v2_summary)
+        return {
+            "available": True,
+            "evidence_scope": "frozen_test_segment_synthetic_drift",
+            "method": "monitoring_v2",
+            "primary_variant": "window6",
+            "variants": sorted(summary["variant"].unique().tolist()),
+            "summary": _records(summary),
+            "runs": _records(pd.read_csv(runs_path)) if runs_path.exists() else [],
+            "hypotheses": _clean(json.loads(hypothesis_path.read_text(encoding="utf-8")))
+            if hypothesis_path.exists()
+            else None,
+        }
+
     summary_path = OUT / "w5_drift_summary.csv"
     runs_path = OUT / "w5_drift_runs.csv"
     hypothesis_path = OUT / "w5_hypotheses_preview.json"
     if not summary_path.exists():
-        return {"available": False, "reason": "尚未运行 scripts/run_w5.py"}
+        return {"available": False, "reason": "尚未运行 scripts/run_w5.py 或 scripts/run_monitoring_v2.py"}
 
     return {
         "available": True,
         "evidence_scope": "validation_dry_run",
+        "method": "w5_dry_run",
         "summary": _records(pd.read_csv(summary_path)),
         "runs": _records(pd.read_csv(runs_path)) if runs_path.exists() else [],
         "hypotheses": _clean(json.loads(hypothesis_path.read_text(encoding="utf-8")))

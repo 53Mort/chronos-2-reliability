@@ -17,7 +17,7 @@
             <i :style="{ background: s.color }"></i>{{ s.label }}
           </span>
         </div>
-        <div class="hint muted">拖拽旋转 · 滚轮缩放 · 点击节点查看详情</div>
+        <div class="scene-hint muted">拖拽旋转 · 滚轮缩放 · 点击节点查看详情</div>
         <div v-if="selected" class="detail">
           <div class="detail-title">
             {{ selected.label }}
@@ -110,7 +110,7 @@ onMounted(() => {
   scene.fog = new THREE.FogExp2(0x0b0f17, 0.028)
 
   const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 200)
-  camera.position.set(0, 3.4, width / height < 1.4 ? 11.5 : 8.6)
+  camera.position.set(0, 3.0, width / height < 1.4 ? 11.5 : 6.4)
   camera.lookAt(0, 0, 0)
 
   controls = new OrbitControls(camera, renderer.domElement)
@@ -381,15 +381,16 @@ onBeforeUnmount(() => cleanup?.())
   display: inline-block;
 }
 
-.hint {
+.hint,
+.scene-hint {
   order: 2;
 }
 
 .detail {
   order: 1;
   flex: 1 1 220px;
-  background: rgba(13, 21, 36, 0.86);
-  border: 1px solid var(--border);
+  background: rgba(13, 21, 36, 0.9);
+  border: 1px solid rgba(56, 120, 200, 0.4);
   border-radius: 8px;
   padding: 8px 10px;
   pointer-events: auto;
@@ -400,7 +401,7 @@ onBeforeUnmount(() => cleanup?.())
   align-items: center;
   gap: 8px;
   margin-bottom: 4px;
-  color: var(--text);
+  color: #dbe9ff;
   font-size: 13px;
 }
 
