@@ -1,20 +1,20 @@
 {
   "stage": "W7",
   "kind": "end_to_end_regression_smoke",
-  "ran_at": "2026-10-25T14:34:59+08:00",
+  "ran_at": "2026-10-25T15:06:33+08:00",
   "base_url": "http://127.0.0.1:8012",
   "steps": [
     {
       "step": "启动服务并健康检查",
       "ok": true,
       "detail": "GET /api/health → 200",
-      "elapsed_s": 3.04
+      "elapsed_s": 3.05
     },
     {
       "step": "总览阶段状态",
       "ok": true,
       "detail": "stages=['dataset', 'preprocess', 'inference', 'calibration', 'monitoring']",
-      "elapsed_s": 0.01
+      "elapsed_s": 0.0
     },
     {
       "step": "注册样例数据集",
@@ -25,20 +25,32 @@
     {
       "step": "创建预测任务",
       "ok": true,
-      "detail": "forecast_id=3 status=completed points=24 MAE=0.7797",
-      "elapsed_s": 8.42
+      "detail": "forecast_id=4 status=completed points=24 MAE=0.7797",
+      "elapsed_s": 8.6
     },
     {
       "step": "导出 CSV",
       "ok": true,
       "detail": "25 行（含表头）",
-      "elapsed_s": 0.01
+      "elapsed_s": 0.03
     },
     {
       "step": "校准结果接口",
       "ok": true,
       "detail": "scope=frozen_test_segment combo=household_h24 H1=supported",
+      "elapsed_s": 0.02
+    },
+    {
+      "step": "校准组合切换",
+      "ok": true,
+      "detail": "combo=metro_h24 dataset=metro",
       "elapsed_s": 0.01
+    },
+    {
+      "step": "模型对比接口",
+      "ok": true,
+      "detail": "models=['Chronos2', 'SeasonalNaive', 'HistGradientBoosting']",
+      "elapsed_s": 0.03
     },
     {
       "step": "监测事件接口",
@@ -55,11 +67,11 @@
     {
       "step": "预测后阶段状态",
       "ok": true,
-      "detail": "inference=ok（3 个任务全部完成）",
+      "detail": "inference=ok（4 个任务全部完成）",
       "elapsed_s": 0.0
     }
   ],
-  "passed": 9,
-  "total": 9,
+  "passed": 11,
+  "total": 11,
   "ok": true
 }

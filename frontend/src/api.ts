@@ -128,6 +128,7 @@ export interface CalibrationResponse {
   reason?: string
   evidence_scope?: string
   combo?: string
+  available_combos?: string[]
   dataset?: string
   horizon?: number
   n_origins?: number
@@ -138,6 +139,52 @@ export interface CalibrationResponse {
   insufficient_horizons?: number
   n_cal_median?: number
   hypotheses?: { H1?: HypothesisVerdict; H2?: HypothesisVerdict; H3?: HypothesisVerdict } | null
+}
+
+export interface CalibrationFitResponse {
+  available: boolean
+  dataset: string
+  horizon: number
+  n_origins: number
+  n_cal_median: number
+  insufficient_horizons: number
+  alpha: number
+  elapsed_s: number
+  cached: boolean
+  per_horizon: HorizonCalibration[]
+  note: string
+}
+
+export interface ModelRow {
+  model: string
+  mae: number
+  rmse: number
+  n_points: number
+  coverage: number | null
+  width: number | null
+  pinball_mean: number | null
+}
+
+export interface PairedDiff {
+  contrast: string
+  metric: string
+  point: number
+  lo: number
+  hi: number
+  n_resamples: number
+  combo: string
+}
+
+export interface ModelComparisonResponse {
+  available: boolean
+  reason?: string
+  evidence_scope?: string
+  combo?: string
+  available_combos?: string[]
+  dataset?: string
+  horizon?: number
+  models?: ModelRow[]
+  paired_diff?: PairedDiff[]
 }
 
 export interface MonitoringEvent {
@@ -216,7 +263,12 @@ export const api = {
   forecast: (id: number) => request<ForecastPayload>(`/api/forecasts/${id}`),
   forecasts: (limit = 50) => request<{ items: ForecastListItem[] }>(`/api/forecasts?limit=${limit}`),
   exportUrl: (id: number) => `/api/exports/${id}`,
-  calibration: () => request<CalibrationResponse>('/api/calibration'),
+  calibration: (combo?: string) =>
+    request<CalibrationResponse>(`/api/calibration${combo ? `?combo=${combo}` : ''}`),
+  calibrationFit: (dataset: string, horizon: number) =>
+    request<CalibrationFitResponse>(`/api/calibration/fit?dataset=${dataset}&horizon=${horizon}`),
+  modelComparison: (combo?: string) =>
+    request<ModelComparisonResponse>(`/api/model-comparison${combo ? `?combo=${combo}` : ''}`),
   drift: () => request<DriftResponse>('/api/monitoring/drift'),
   events: (limit = 200) =>
     request<{ items: MonitoringEvent[] }>(`/api/monitoring/events?limit=${limit}`),

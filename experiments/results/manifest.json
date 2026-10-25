@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "project": "chronos-reliability-system",
-  "generated_at": "2026-10-25T15:00:05+08:00",
+  "generated_at": "2026-10-25T15:06:43+08:00",
   "environment": {
     "python": "3.11.9",
     "executable": "C:\\Users\\Administrator\\Desktop\\Chronos-2\\.venv\\Scripts\\python.exe",
@@ -19,10 +19,10 @@
   },
   "git": {
     "branch": "master",
-    "commit": "e0669af",
+    "commit": "dfda467",
     "commit_available": true,
     "staged_files": 0,
-    "untracked_files": 6,
+    "untracked_files": 2,
     "reason": null,
     "warnings": []
   },
@@ -349,9 +349,9 @@
     },
     {
       "path": "experiments/results/w7_smoke_report.json",
-      "bytes": 1585,
-      "sha256": "a7abb4dcc79fe39e647d13f2936bad8127c8d6d581c5d4bfdf183ab9539a5fb1",
-      "modified_at": "2026-10-25T14:34:59+08:00"
+      "bytes": 1908,
+      "sha256": "305cf26857c397488a972faed5784110e264b5c82a8895c706c68b9ba8e87b7b",
+      "modified_at": "2026-10-25T15:06:33+08:00"
     },
     {
       "path": "experiments/configs/primary.yaml",

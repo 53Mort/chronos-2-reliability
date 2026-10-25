@@ -1,8 +1,8 @@
 # 实验结果清单（自动生成）
 
-- 生成时间：2026-10-25T15:00:05+08:00
+- 生成时间：2026-10-25T15:06:43+08:00
 - Python：3.11.9（Windows-10-10.0.26200-SP0）
-- git：`e0669af`（分支 master，未跟踪文件 6 个）
+- git：`dfda467`（分支 master，未跟踪文件 2 个）
 - 冻结配置：`experiments/configs/primary.yaml`（SHA-256 `fad45b12ead8`）
 - 产物数量：53
 
@@ -62,7 +62,7 @@
 | `experiments/results/w5_hypotheses_preview.json` | 2.0 | `bb3ce540755bce4d` | 2026-10-25T13:25:35+08:00 |
 | `experiments/results/w5_meta.json` | 0.6 | `a3f7bed788affc24` | 2026-10-25T13:25:35+08:00 |
 | `experiments/results/w6_meta.json` | 0.9 | `867c846d3731aa87` | 2026-10-25T13:48:50+08:00 |
-| `experiments/results/w7_smoke_report.json` | 1.5 | `a7abb4dcc79fe39e` | 2026-10-25T14:34:59+08:00 |
+| `experiments/results/w7_smoke_report.json` | 1.9 | `305cf26857c39748` | 2026-10-25T15:06:33+08:00 |
 | `experiments/configs/primary.yaml` | 4.1 | `fad45b12ead8bf24` | 2026-10-25T12:55:11+08:00 |
 | `experiments/configs/splits.json` | 2.1 | `ffb2c14923f407aa` | 2026-10-25T12:54:27+08:00 |
 | `experiments/configs/splits_metro.json` | 1.9 | `871edf95496fb9d3` | 2026-10-25T13:30:12+08:00 |

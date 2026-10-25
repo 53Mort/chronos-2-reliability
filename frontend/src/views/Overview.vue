@@ -48,21 +48,55 @@
       <div v-else class="muted">加载中…</div>
     </div>
   </div>
+
+  <div class="panel" v-if="comparison?.available" style="margin-top: 16px">
+    <div class="panel-title">
+      <span>模型对比（冻结测试段）</span>
+      <span class="muted">{{ comparison.combo }} · H={{ comparison.horizon }}</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>模型</th>
+          <th>MAE</th>
+          <th>RMSE</th>
+          <th>90% 覆盖率</th>
+          <th>平均宽度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="m in comparison.models" :key="m.model">
+          <td>{{ m.model }}</td>
+          <td>{{ fmt(m.mae) }}</td>
+          <td>{{ fmt(m.rmse) }}</td>
+          <td>{{ pct(m.coverage) }}</td>
+          <td>{{ fmt(m.width) }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="diff" v-if="comparison.paired_diff?.length">
+      <span v-for="d in comparison.paired_diff" :key="d.contrast">
+        {{ d.contrast }}：{{ fmt(d.point) }} [{{ fmt(d.lo) }}, {{ fmt(d.hi) }}]
+      </span>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { api, type Summary } from '../api'
+import { api, type ModelComparisonResponse, type Summary } from '../api'
 import DataFlowScene from '../components/DataFlowScene.vue'
 
 const summary = ref<Summary | null>(null)
+const comparison = ref<ModelComparisonResponse | null>(null)
+
+const fmt = (v?: number | null) => (v == null ? '—' : v.toFixed(4))
+const pct = (v?: number | null) => (v == null ? '—' : `${(v * 100).toFixed(2)}%`)
 
 onMounted(async () => {
-  try {
-    summary.value = await api.summary()
-  } catch {
-    summary.value = null
-  }
+  const [s, c] = await Promise.allSettled([api.summary(), api.modelComparison()])
+  summary.value = s.status === 'fulfilled' ? s.value : null
+  comparison.value = c.status === 'fulfilled' ? c.value : null
 })
 </script>
 
@@ -76,6 +110,15 @@ onMounted(async () => {
 }
 
 .kv span {
+  color: var(--muted);
+}
+
+.diff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 12px;
   color: var(--muted);
 }
 </style>

@@ -68,10 +68,10 @@ npm run dev
 
 | 页面 | 路由 | 用法 |
 |---|---|---|
-| 系统总览 | `/` | 查看服务状态与数据流拓扑。5 个流程节点的颜色与说明来自 `/api/summary` 的 `stages`；URL 加 `?fallback=1` 可强制 2D 节点视图，WebGL 不可用时也会自动降级 |
+| 系统总览 | `/` | 服务状态、数据流拓扑（5 个节点颜色来自 `/api/summary` 的 `stages`；`?fallback=1` 强制 2D）、当前模型，以及主配置在冻结测试段上的模型对比（Chronos-2 vs 两个基线 + 配对差异 CI） |
 | 数据集管理 | `/datasets` | 「注册样例数据集」导入内置 Household；或上传 CSV（需含 `timestamp` 与 `y` 两列，至少 300 行） |
 | 预测分析 | `/forecast` | 选择数据集、步长 H（1–168）与预测起点 → 「运行预测」；查看 MAE/RMSE/覆盖率/宽度、曲线与逐点表；「导出 CSV」下载结果 |
-| 区间可靠性 | `/reliability` | 冻结测试段（W6，主配置 `household_h24`）的原始 vs 校准覆盖率、宽度、95% CI、H1/H2/H3 判定与逐 horizon 的 `n_cal/k/q`。失败与异常解释见 `experiments/results/failure_analysis.md` |
+| 区间可靠性 | `/reliability` | 冻结测试段（W6）的原始 vs 校准覆盖率、宽度、95% CI、H1/H2/H3 判定与逐 horizon 的 `n_cal/k/q`；顶部可切换 `household_h24 / household_h48 / metro_h24`，并可用「在线拟合（校准段）」现场重算阈值（不接触测试段）。失败与异常解释见 `experiments/results/failure_analysis.md` |
 | 漂移监测 | `/monitoring` | L1/L2 事件表与合成漂移回放结果 |
 | 实验记录 | `/history` | 历史预测任务列表，可跳转回「预测分析」查看详情 |
 

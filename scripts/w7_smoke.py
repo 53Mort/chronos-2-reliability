@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "experiments" / "results"
 EXPECTED_STAGES = ["dataset", "preprocess", "inference", "calibration", "monitoring"]
+EXPECTED_STEPS = 11
 
 
 def call(method: str, url: str, body: dict | None = None, timeout: float = 60) -> tuple[int, bytes]:
@@ -135,6 +136,19 @@ def main() -> int:
         )
 
         t0 = time.time()
+        status, body = call("GET", f"{base}/api/calibration?combo=metro_h24")
+        cal2 = json.loads(body)
+        ok = status == 200 and cal2.get("combo") == "metro_h24" and cal2.get("dataset") == "metro"
+        record("校准组合切换", ok, f"combo={cal2.get('combo')} dataset={cal2.get('dataset')}", t0)
+
+        t0 = time.time()
+        status, body = call("GET", f"{base}/api/model-comparison")
+        mc = json.loads(body)
+        model_names = [m["model"] for m in (mc.get("models") or [])]
+        ok = status == 200 and bool(mc.get("available")) and len(model_names) == 3
+        record("模型对比接口", ok, f"models={model_names}", t0)
+
+        t0 = time.time()
         status, body = call("GET", f"{base}/api/monitoring/events")
         events = json.loads(body)
         ok = status == 200 and isinstance(events.get("items"), list)
@@ -171,7 +185,7 @@ def main() -> int:
         "steps": steps,
         "passed": passed,
         "total": len(steps),
-        "ok": passed == len(steps) and len(steps) == 9,
+        "ok": passed == len(steps) and len(steps) == EXPECTED_STEPS,
     }
     (OUT / "w7_smoke_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n{passed}/{len(steps)} 通过，报告写入 experiments/results/w7_smoke_report.json")

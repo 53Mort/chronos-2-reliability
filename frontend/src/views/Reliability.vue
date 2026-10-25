@@ -4,6 +4,20 @@
     冻结测试段上原始 90% 区间 vs 静态校准区间：覆盖率、区间宽度与 95% block bootstrap 置信区间
   </div>
 
+  <div class="toolbar">
+    <div>
+      <label>组合</label>
+      <select v-model="combo" @change="load">
+        <option v-for="c in combos" :key="c" :value="c">{{ c }}</option>
+      </select>
+    </div>
+    <button :disabled="fitting || !data?.available" @click="fit">
+      {{ fitting ? '拟合中…' : '在线拟合（校准段）' }}
+    </button>
+    <span v-if="fitNote" class="muted">{{ fitNote }}</span>
+    <span v-if="fitError" class="error">{{ fitError }}</span>
+  </div>
+
   <div v-if="!data?.available" class="panel">
     <div class="muted">{{ data?.reason ?? '加载中…' }}</div>
   </div>
@@ -121,6 +135,34 @@ import { computed, onMounted, ref } from 'vue'
 import { api, type CalibrationResponse, type HypothesisVerdict } from '../api'
 
 const data = ref<CalibrationResponse | null>(null)
+const combo = ref('household_h24')
+const combos = ref<string[]>(['household_h24', 'household_h48', 'metro_h24'])
+const fitting = ref(false)
+const fitNote = ref('')
+const fitError = ref('')
+
+async function load() {
+  fitNote.value = ''
+  fitError.value = ''
+  data.value = await api.calibration(combo.value)
+  if (data.value?.available_combos?.length) combos.value = data.value.available_combos
+}
+
+async function fit() {
+  if (!data.value?.dataset || !data.value?.horizon) return
+  fitting.value = true
+  fitError.value = ''
+  try {
+    const r = await api.calibrationFit(data.value.dataset, data.value.horizon)
+    fitNote.value =
+      `${r.dataset} H=${r.horizon}：${r.n_origins} 个校准起点，中位 n_cal ${r.n_cal_median}，` +
+      `样本不足的 horizon ${r.insufficient_horizons} 个，耗时 ${r.elapsed_s}s${r.cached ? '（进程内缓存）' : ''}`
+  } catch (e) {
+    fitError.value = (e as Error).message
+  } finally {
+    fitting.value = false
+  }
+}
 
 const row = (stage: string) => data.value?.summary?.find((r) => r.stage === stage)
 const pct = (v?: number | null, signed = false) =>
@@ -148,12 +190,27 @@ function verdictDetail(h: HypothesisVerdict) {
   return failed.length ? `${base}；未通过：${failed.join('、')}` : base
 }
 
-onMounted(async () => {
-  data.value = await api.calibration()
-})
+onMounted(load)
 </script>
 
 <style scoped>
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.toolbar label {
+  margin-right: 8px;
+  color: var(--muted);
+}
+
+.toolbar select {
+  min-width: 160px;
+}
+
 .banner {
   display: flex;
   gap: 12px;

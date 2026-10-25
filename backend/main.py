@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from backend import db  # noqa: E402
-from backend.api import datasets, forecasts, monitoring, system  # noqa: E402
+from backend.api import datasets, experiments, forecasts, monitoring, system  # noqa: E402
 
 app = FastAPI(title="Chronos 时序预测与可靠性监测平台", version="0.4.0")
 
@@ -32,6 +32,7 @@ app.add_middleware(
 app.include_router(datasets.router)
 app.include_router(forecasts.router)
 app.include_router(monitoring.router)
+app.include_router(experiments.router)
 app.include_router(system.router)
 
 
