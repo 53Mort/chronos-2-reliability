@@ -1,80 +1,93 @@
-# 预注册主实验配置（首次主实验前冻结，不得因结果不理想而修改）
-# 对应方案文档 7.2 节；本文件是"预注册"的物理载体。
-version: 1
-frozen: false          # 完成 W3 首次主实验前改为 true，并记录 git commit
+# 预注册主配置（W2 冻结草案）
+# 说明：本文件在第 3 周正式跑评估前定稿，之后不得因结果不理想而修改数据范围、
+#       预测步长、指标定义或判定阈值。任何修改必须在实验记录中注明修改时间与原因。
 
-datasets:
-  - name: household_hourly
-    path: data/interim/household_hourly.parquet
-    time_col: timestamp
-    target: Global_active_power
-    freq: 1h
-    role: primary          # 唯一主配置数据
-  - name: metro_traffic_hourly
-    path: data/interim/metro_hourly.parquet
-    time_col: timestamp
-    target: traffic_volume
-    freq: 1h
-    role: secondary
+project: chronos-reliability-system
+frozen_at: "2026-10-25"
+stage: "W2 draft"
 
-# 三个预注册组合；Household/H=24 是唯一主配置
-configs:
-  - id: household_h24
-    dataset: household_hourly
+data:
+  name: "UCI Individual Household Electric Power Consumption"
+  url: "https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption"
+  license: "CC BY 4.0"
+  raw_file: "data/raw/household_power_consumption.zip"
+  clean_file: "data/interim/household_clean.parquet"
+  target_column: "Global_active_power"
+  frequency: "1h"
+  splits_file: "experiments/configs/splits.json"
+  missing_rule: "内部缺口全部做时间线性插值以保证输入时间轴连续；插值点标记 is_imputed"
+  scoring_rule: "is_imputed=True 的点不参与任何指标计算"
+
+# 三个预注册组合：第一个为唯一主配置
+combinations:
+  primary:
+    dataset: household
     horizon: 24
-    role: primary
-  - id: household_h48
-    dataset: household_hourly
-    horizon: 48
-    role: secondary
-  - id: metro_h24
-    dataset: metro_traffic_hourly
-    horizon: 24
-    role: secondary
+  secondary:
+    - {dataset: household, horizon: 48}
+    - {dataset: metro_traffic, horizon: 24}
 
-# 时间切分比例（按时间顺序），实际边界由 splits.json 记录
-splits:
-  train: 0.50
-  val: 0.15
-  cal: 0.15
-  test: 0.20
-origin_stride: horizon     # 预测起点步长 = H，不重叠，避免同一样本重复计权
+split:
+  ratios: {train: 0.50, val: 0.15, cal: 0.15, test: 0.20}
+  origin_stride: 24            # 测试段按 H 步长取不重叠起点；H=48 时取 48
+  origin_rule: "起点之前必须有完整 context；未来 H 步必须全部为真实观测"
+  purge_hours: 48              # 校准起点 + H 必须早于测试段第一个起点
 
 model:
-  id: amazon/chronos-2
-  context_length: 1024
-  quantiles: [0.05, 0.95]
-  point: median            # 0.5 分位数
-  device: cuda
+  id: "amazon/chronos-2"
+  context_length: 2048
   batch_size: 32
-  version: null            # 由 scripts/w1_smoke.py 记录实际加载版本
+  cross_learning: false
+  quantile_levels: [0.05, 0.5, 0.95]
+  device: "cuda"
+  selection_basis: "验证段 pinball 最小；打平时取成本最低者（见 docs/environment.md 第 6 节）"
 
-coverage_nominal: 0.90
+baselines:
+  seasonal_naive:
+    season_length: 24
+    rule: "重复上一日同时刻的 24 个观测值"
+  strong_baseline:
+    type: "HistGradientBoostingRegressor"
+    reason: "statsforecast(AutoETS) 要求 pandas<3.0，会破坏已冻结的 pandas 3.1.0 环境；按方案既定规则切换到 HGB"
+    features: ["lag_1..lag_24", "lag_168", "hour(t+h)", "dow(t+h)", "is_weekend(t+h)"]
+    training: "每 24 个起点重训一次，只用该块首个起点之前的数据；训练窗口最多前 8760 小时"
+    params: {max_iter: 150, learning_rate: 0.1, max_leaf_nodes: 31, random_state: 0}
+    multi_step: "direct multi-step（每个 horizon 一个模型）"
+
 calibration:
-  method: static_nonneg    # 非负分数扩张，仅补救覆盖不足
-  min_cal_origins: 100     # 工程门槛，非理论保证
+  method: "static non-negative conformal expansion"
+  scope: "逐 horizon 独立校准，不池化不同 h 的分数"
   alpha: 0.10
+  score: "s = max(L - y, y - U, 0)"
+  quantile_rule: "k = ceil((n_cal + 1) * (1 - alpha))；k > n_cal 时标记“校准样本不足”，不伪造阈值"
+  min_cal_origins_per_horizon: 100
+  output: "[L - q, U + q]"
+  caveat: "只扩张区间，适合修复覆盖不足，不适合修正过覆盖；时序数据不满足交换性，覆盖结论按经验结果解释"
 
-bootstrap:
-  method: moving_block
-  block_unit: origin       # 以预测起点为块，块内包含该起点的全部 horizon
-  n_resamples: 1000
-  ci: 0.95
-  block_sensitivity: [0.5, 2.0]
+evaluation:
+  nominal_coverage: 0.90
+  metrics_primary: [MAE, RMSE, coverage90, coverage_gap, interval_width]
+  metrics_secondary: [pinball_mean, MASE, per_horizon_metrics]
+  bootstrap:
+    method: "moving block bootstrap"
+    block_unit: "origin"        # 以预测起点为块，天然保留多步重叠相关性
+    resamples: 1000
+    ci: 0.95
+    paired_for_model_diff: true
 
 hypotheses:
-  h1:
-    coverage_raw_below: 0.85
-  h2:
-    min_relative_gap_reduction: 0.50
-    max_width_increase: 0.25
-    min_assessable_configs: 2
-  h3:
-    drift_scenarios: [mean_shift, variance_shift, both]
-    min_earlier_fraction: 0.6667
-    min_lead_steps_ratio: 0.5      # H/2
-    false_positive_budget: 0.05
+  H1:
+    config: "household/h=24（唯一主配置）"
+    rule: "测试集原始 90% 区间经验覆盖率 < 0.85 则支持"
+  H2:
+    preconditions: "只对原始覆盖率 < 0.85 的预注册组合评估；可评估组合少于 2 个则不作总体判定"
+    per_combo_success: "覆盖差距减少 ≥50%，且平均宽度增幅 ≤25%"
+    overall_rule: "可评估 3 个时至少 2 个成功；可评估 2 个时两者都需成功"
+  H3:
+    scenarios: ["均值上移", "方差增大", "均值与方差同时变化"]
+    threshold_rule: "L1 与 L2 阈值均在无漂移验证段确定，目标误报 ≤5% 监测窗口"
+    success: "至少 2/3 场景的 L1 检测延迟中位数比 L2 早 ≥ H/2 步"
 
-monitoring:
-  l1_window: 72
-  l2_window: 72
+freeze_policy:
+  - "测试集指标只在 W6 计算一次；之前只用验证段调试"
+  - "不得因结果不理想更换主配置、移动测试集或调整阈值"
