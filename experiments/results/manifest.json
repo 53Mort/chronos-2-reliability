@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "project": "chronos-reliability-system",
-  "generated_at": "2026-10-25T17:06:29+08:00",
+  "generated_at": "2026-10-25T17:18:12+08:00",
   "environment": {
     "python": "3.11.9",
     "executable": ".venv/Scripts/python.exe",
@@ -18,8 +18,8 @@
     }
   },
   "git": {
-    "branch": "master",
-    "commit": "77a3933",
+    "branch": "main",
+    "commit": "453f794",
     "commit_available": true,
     "staged_files": 0,
     "untracked_files": 0,
