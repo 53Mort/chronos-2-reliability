@@ -1,12 +1,10 @@
 # 实验结果清单（自动生成）
 
-- 生成时间：2026-10-25T14:36:45+08:00
+- 生成时间：2026-10-25T14:40:45+08:00
 - Python：3.11.9（Windows-10-10.0.26200-SP0）
-- git：`无提交`（分支 master，未跟踪文件 43118 个）
+- git：`44768bf`（分支 master，未跟踪文件 0 个）
 - 冻结配置：`experiments/configs/primary.yaml`（SHA-256 `fad45b12ead8`）
-- 产物数量：45
-
-> 注意：仓库尚无提交（git log 为空），清单无法绑定代码版本；.gitignore 不在工作区，未跟踪文件数包含 .venv/node_modules
+- 产物数量：46
 
 ## 复现命令
 
@@ -14,11 +12,7 @@
 .\.venv\Scripts\python.exe scripts\run_all.py
 ```
 
-- 本次运行阶段：tests（其余产物来自此前运行，清单记录的是当前磁盘状态）
-
-| 阶段 | 命令 | 退出码 | 耗时(s) |
-|---|---|---:|---:|
-| tests | `.\.venv\Scripts\python.exe -m pytest -q` | 0 | 2.98 |
+- 本次仅重建清单，未运行任何脚本。
 
 ## 产物
 
@@ -65,6 +59,7 @@
 | `experiments/configs/primary.yaml` | 4.1 | `fad45b12ead8bf24` | 2026-10-25T12:55:11+08:00 |
 | `experiments/configs/splits.json` | 2.1 | `ffb2c14923f407aa` | 2026-10-25T12:54:27+08:00 |
 | `experiments/configs/splits_metro.json` | 1.9 | `871edf95496fb9d3` | 2026-10-25T13:30:12+08:00 |
+| `data/interim/.gitkeep` | 0.0 | `e3b0c44298fc1c14` | 2026-10-25T14:39:25+08:00 |
 | `data/interim/household_clean.parquet` | 539.6 | `b7e5d3e20cdde34c` | 2026-10-25T12:54:27+08:00 |
 | `data/interim/household_hourly.parquet` | 1038.4 | `7fee719ddf1c1471` | 2026-10-25T12:16:24+08:00 |
 | `data/interim/household_quality.json` | 1.3 | `e2e6a72d22a37b87` | 2026-10-25T12:16:24+08:00 |

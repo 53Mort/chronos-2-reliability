@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "project": "chronos-reliability-system",
-  "generated_at": "2026-10-25T14:36:45+08:00",
+  "generated_at": "2026-10-25T14:40:45+08:00",
   "environment": {
     "python": "3.11.9",
     "executable": "C:\\Users\\Administrator\\Desktop\\Chronos-2\\.venv\\Scripts\\python.exe",
@@ -19,15 +19,12 @@
   },
   "git": {
     "branch": "master",
-    "commit": null,
-    "commit_available": false,
-    "staged_files": 3,
-    "untracked_files": 43118,
-    "reason": "仓库尚无提交（git log 为空）",
-    "warnings": [
-      "仓库尚无提交（git log 为空），清单无法绑定代码版本",
-      ".gitignore 不在工作区，未跟踪文件数包含 .venv/node_modules"
-    ]
+    "commit": "44768bf",
+    "commit_available": true,
+    "staged_files": 0,
+    "untracked_files": 0,
+    "reason": null,
+    "warnings": []
   },
   "frozen_config": {
     "path": "experiments/configs/primary.yaml",
@@ -70,16 +67,7 @@
     "w6_rerun": false,
     "policy": "测试段只允许按预注册流程解锁；run_all 默认跳过 w6"
   },
-  "stages_ran": [
-    {
-      "name": "tests",
-      "command": ".\\.venv\\Scripts\\python.exe -m pytest -q",
-      "exit_code": 0,
-      "elapsed_s": 2.98,
-      "outputs": [],
-      "note": "单元测试"
-    }
-  ],
+  "stages_ran": [],
   "stages_skipped": [
     "prepare_household",
     "splits",
@@ -89,7 +77,8 @@
     "w3",
     "w5",
     "w6",
-    "w7"
+    "w7",
+    "tests"
   ],
   "artifacts": [
     {
@@ -337,6 +326,12 @@
       "bytes": 1978,
       "sha256": "871edf95496fb9d3c4be6480368335cb6883920fde003d920aa3aabff9fb22c6",
       "modified_at": "2026-10-25T13:30:12+08:00"
+    },
+    {
+      "path": "data/interim/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_at": "2026-10-25T14:39:25+08:00"
     },
     {
       "path": "data/interim/household_clean.parquet",
