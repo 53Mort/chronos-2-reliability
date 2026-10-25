@@ -20,15 +20,21 @@ data/uploads/
 models/
 .cache/
 
-# 实验临时输出（最终结果 CSV 需要入库，见 experiments/results/.gitkeep）
+# 实验临时输出（最终结果入库，见 experiments/results/）
 experiments/tmp/
 *.log
 
 # 前端
 node_modules/
 frontend/dist/
+frontend/.vite/
 
-# 系统文件
+# 设计参考（第三方大屏截图，仅本地参考，不入库）
+UI效果图/
+
+# 编辑器与系统文件
+.idea/
+.vscode/
 .DS_Store
 Thumbs.db
 desktop.ini

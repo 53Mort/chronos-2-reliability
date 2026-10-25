@@ -1,7 +1,7 @@
-# 用户手册（草稿）
+# 用户手册
 
-> 版本：v0.4（W6 草稿）　最后更新：2026-10-25
-> 说明：本文件是 W6 的"用户手册草稿"，W8 冻结 v1.0 时会补充截图、演示录屏与完整故障排查。
+> 版本：v1.0　最后更新：2026-10-25
+> 说明：本文件对应 v1.0 冻结基线；界面截图见 `docs/screenshots/`，完整实验口径见 `experiments/results/failure_analysis.md` 与 `manifest.md`。
 
 ## 1. 系统做什么
 
@@ -68,28 +68,36 @@ npm run dev
 
 | 页面 | 路由 | 用法 |
 |---|---|---|
-| 系统总览 | `/` | 服务状态、3D 数据流拓扑（5 个节点颜色来自 `/api/summary` 的 `stages`；可拖拽旋转、滚轮缩放、点击节点看详情；`?fallback=1` 或 WebGL 不可用时降级为 2D 列表）、当前模型，以及主配置在冻结测试段上的模型对比（Chronos-2 vs 两个基线 + 配对差异 CI） |
-| 数据集管理 | `/datasets` | 「注册样例数据集」导入内置 Household；或上传 CSV（需含 `timestamp` 与 `y` 两列，至少 300 行） |
-| 预测分析 | `/forecast` | 选择数据集、步长 H（1–168）与预测起点 → 「运行预测」；查看 MAE/RMSE/覆盖率/宽度、曲线与逐点表；「导出 CSV」下载结果 |
-| 区间可靠性 | `/reliability` | 冻结测试段（W6）的原始 vs 校准覆盖率、宽度、95% CI、H1/H2/H3 判定与逐 horizon 的 `n_cal/k/q`；顶部可切换 `household_h24 / household_h48 / metro_h24`，并可用「在线拟合（校准段）」现场重算阈值（不接触测试段）。失败与异常解释见 `experiments/results/failure_analysis.md` |
-| 漂移监测 | `/monitoring` | L1/L2 事件表与合成漂移回放结果 |
+| 系统总览 | `/` | 数据集/任务/指标/告警统计，最近一次任务的预测曲线与区间，系统状态与近 7 天调用统计，最近任务表 |
+| 数据集管理 | `/datasets` | 注册内置 Household 样例，或上传 CSV（需含 `timestamp` 与 `y` 两列，至少 300 行）；查看时间范围、频率、缺失率、数据预览与质量检查 |
+| 预测分析 | `/forecast` | 选择数据集、步长 H（1–168）与预测起点 → 「运行预测」；查看 MAE/RMSE/Pinball/推理耗时、曲线与逐点表；「导出 CSV」下载结果 |
+| 模型对比 | `/comparison` | 冻结测试段上 Chronos-2 与两个基线的 MAE/RMSE/Pinball/覆盖率对比、核心指标柱状图、逐 horizon 损失趋势与配对 bootstrap 显著性 |
+| 区间可靠性 | `/reliability` | 原始 vs 校准覆盖率、宽度、95% CI、H1/H2/H3 判定与逐 horizon 的 `n_cal/k/q`；顶部可切换 `household_h24 / household_h48 / metro_h24`，并可用「在线拟合（校准段）」现场重算阈值（不接触测试段） |
+| 漂移监测 | `/monitoring` | monitoring_v2 的小时级 L1 结果（四种变体）、L2 延迟、H3' 场景判定与事件记录 |
+| 告警事件 | `/alerts` | 全部 L1/L2 告警，可按层次/场景筛选 |
 | 实验记录 | `/history` | 历史预测任务列表，可跳转回「预测分析」查看详情 |
+| 系统设置 | `/settings` | 只读配置：模型冻结参数、数据切分、路径与评测口径 |
+| 可视化大屏 | `/screen` | 1920×1080 全屏展示：6 项 KPI、预测曲线、3D 数据流拓扑、3D 逐 horizon 柱阵、假设判定、覆盖率仪表、漂移监测；每 22 秒自动轮播三个实验组合 |
 
 ## 6. 常用 API
 
 | 方法 | 路径 | 用途 |
 |---|---|---|
 | GET | `/api/health` | 健康检查 |
-| GET | `/api/summary` | 数据集/预测/监测事件计数 |
+| GET | `/api/summary` | 数据集/预测/监测事件计数、近 7 天调用统计与平均指标 |
 | GET | `/api/datasets` | 数据集列表 |
+| GET | `/api/datasets/{id}/preview` | 数据预览（最近 N 点）与质量检查 |
 | POST | `/api/datasets/register-sample` | 注册内置样例 |
 | POST | `/api/datasets/upload` | 上传 CSV（multipart，字段名 `file`） |
 | POST | `/api/forecasts` | 创建预测任务，body `{"dataset_id":1,"horizon":24,"origin_ts":"2010-02-11 15:00:00"}` |
 | GET | `/api/forecasts/{id}` | 查询单次任务（含逐点结果与指标） |
 | GET | `/api/exports/{id}` | 导出该任务的 CSV |
-| GET | `/api/calibration` | 校准表与覆盖率对比 |
+| GET | `/api/calibration?combo=` | 冻结测试段的校准对比、逐 horizon 参数与 H1/H2/H3 判定 |
+| GET | `/api/calibration/fit?dataset=&horizon=` | 在线拟合：只用校准段重算阈值（进程内缓存） |
+| GET | `/api/model-comparison?combo=` | 模型主表、配对差异与逐 horizon 结果 |
+| GET | `/api/settings` | 只读配置：模型冻结参数、路径、切分与评测口径 |
 | GET | `/api/monitoring/events` | L1/L2 事件 |
-| GET | `/api/monitoring/drift` | 漂移回放结果 |
+| GET | `/api/monitoring/drift` | monitoring_v2 漂移结果（缺失时回退 W5 预演） |
 
 示例：
 

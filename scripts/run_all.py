@@ -154,6 +154,15 @@ def git_state() -> dict:
     }
 
 
+def executable_path() -> str:
+    """项目内虚拟环境只记录相对路径，避免把本机绝对路径写进公开产物。"""
+    raw = Path(sys.executable).resolve()
+    try:
+        return raw.relative_to(ROOT).as_posix()
+    except ValueError:
+        return raw.name
+
+
 def env_state() -> dict:
     packages = {}
     for name in PACKAGES:
@@ -163,7 +172,7 @@ def env_state() -> dict:
             packages[name] = None
     return {
         "python": platform.python_version(),
-        "executable": sys.executable,
+        "executable": executable_path(),
         "platform": platform.platform(),
         "packages": packages,
     }

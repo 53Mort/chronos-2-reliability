@@ -88,7 +88,7 @@ def settings():
     if splits_path.exists():
         splits = json.loads(splits_path.read_text(encoding="utf-8"))
     return {
-        "version": "0.4.0",
+        "version": "1.0.0",
         "model": forecasting.FROZEN,
         "paths": {
             "database": str(db.DB_PATH),

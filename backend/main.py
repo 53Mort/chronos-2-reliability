@@ -1,4 +1,4 @@
-"""FastAPI 入口（W4 最小闭环）。
+"""FastAPI 入口。
 
 启动：
     .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
@@ -19,7 +19,7 @@ if str(ROOT) not in sys.path:
 from backend import db  # noqa: E402
 from backend.api import datasets, experiments, forecasts, monitoring, system  # noqa: E402
 
-app = FastAPI(title="Chronos 时序预测与可靠性监测平台", version="0.4.0")
+app = FastAPI(title="Chronos 时序预测与可靠性监测平台", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -43,4 +43,4 @@ def _startup() -> None:
 
 @app.get("/")
 def root():
-    return {"service": "chronos-reliability-system", "stage": "W4", "docs": "/docs"}
+    return {"service": "chronos-reliability-system", "version": "1.0.0", "docs": "/docs"}
