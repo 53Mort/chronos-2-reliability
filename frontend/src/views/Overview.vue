@@ -29,7 +29,7 @@
         <span>数据流拓扑</span>
         <span class="muted">节点颜色来自后端阶段状态</span>
       </div>
-      <DataFlowScene v-if="summary" :stages="summary.stages" />
+      <DataFlowScene v-if="summary?.stages?.length" :stages="summary.stages" />
       <div v-else class="muted">加载中…</div>
     </div>
 
