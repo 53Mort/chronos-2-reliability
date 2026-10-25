@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "project": "chronos-reliability-system",
-  "generated_at": "2026-10-25T14:51:21+08:00",
+  "generated_at": "2026-10-25T15:00:05+08:00",
   "environment": {
     "python": "3.11.9",
     "executable": "C:\\Users\\Administrator\\Desktop\\Chronos-2\\.venv\\Scripts\\python.exe",
@@ -19,10 +19,10 @@
   },
   "git": {
     "branch": "master",
-    "commit": "4cd4307",
+    "commit": "e0669af",
     "commit_available": true,
     "staged_files": 0,
-    "untracked_files": 7,
+    "untracked_files": 6,
     "reason": null,
     "warnings": []
   },
@@ -78,6 +78,7 @@
     "w5",
     "w6",
     "cal_v2",
+    "mon_v2",
     "w7",
     "tests"
   ],
@@ -144,9 +145,9 @@
     },
     {
       "path": "experiments/results/failure_analysis.md",
-      "bytes": 14365,
-      "sha256": "d2412d2b1217e89a59c2a65caa8f951f7217de81ed333f01a0de8dc3b50087db",
-      "modified_at": "2026-10-25T14:51:10+08:00"
+      "bytes": 16045,
+      "sha256": "804876b07b16d857b5a6eab7bb6f8885e9e958f3c17dddbe2b78cb9f4b76d0f8",
+      "modified_at": "2026-10-25T14:59:47+08:00"
     },
     {
       "path": "experiments/results/hypotheses_final.json",
@@ -159,6 +160,24 @@
       "bytes": 639,
       "sha256": "54330b68a0957ed0cc56751948eb6ad00e6fb216b1adae45d86e8066543cea62",
       "modified_at": "2026-10-25T13:48:21+08:00"
+    },
+    {
+      "path": "experiments/results/monitoring_v2_hypothesis.json",
+      "bytes": 1916,
+      "sha256": "5c50a44bce9dfc7fcdffe7251d72a854db6103b8980af30e51b37dc03755f1b6",
+      "modified_at": "2026-10-25T14:58:39+08:00"
+    },
+    {
+      "path": "experiments/results/monitoring_v2_runs.csv",
+      "bytes": 10980,
+      "sha256": "59ed1a6867b3394bba34de3e50423f0212764872607d491ddc86dfa8db5b2af3",
+      "modified_at": "2026-10-25T14:58:39+08:00"
+    },
+    {
+      "path": "experiments/results/monitoring_v2_summary.csv",
+      "bytes": 981,
+      "sha256": "0cfccd544a32ad442e5223ab36bb65ccdd9c468e89d7466668b7413fd5202d01",
+      "modified_at": "2026-10-25T14:58:39+08:00"
     },
     {
       "path": "experiments/results/paired_diff.csv",

@@ -1,0 +1,68 @@
+{
+  "hypothesis": "H3'",
+  "status": "supported",
+  "rule": "≥2/3 场景同时满足 (a) 主变体 window6 在 ≥80% 注入上 12 小时内检出且参考期 FPR≤5%；(b) L2 中位延迟≥24h 或未检出率≥50%",
+  "evidence_scope": "frozen_test_segment_synthetic_drift",
+  "evaluated_at": "2026-10-25T14:58:39+08:00",
+  "scenarios": [
+    {
+      "scenario": "均值上移",
+      "variant": "window6",
+      "cond_a_l1_fast_and_calibrated": true,
+      "cond_b_l2_slow_or_missing": true,
+      "success": true,
+      "l1_within_12h_rate": 0.8,
+      "l1_median_latency_h": 3.5,
+      "l2_median_latency_h": 25.0,
+      "l2_detect_rate": 1.0
+    },
+    {
+      "scenario": "方差增大",
+      "variant": "window6",
+      "cond_a_l1_fast_and_calibrated": true,
+      "cond_b_l2_slow_or_missing": true,
+      "success": true,
+      "l1_within_12h_rate": 0.9,
+      "l1_median_latency_h": 5.5,
+      "l2_median_latency_h": 87.0,
+      "l2_detect_rate": 1.0
+    },
+    {
+      "scenario": "均值+方差同时变化",
+      "variant": "window6",
+      "cond_a_l1_fast_and_calibrated": false,
+      "cond_b_l2_slow_or_missing": true,
+      "success": false,
+      "l1_within_12h_rate": 0.6,
+      "l1_median_latency_h": 3.0,
+      "l2_median_latency_h": 25.0,
+      "l2_detect_rate": 1.0
+    }
+  ],
+  "relation_to_frozen_H3": "H3 的原判定不变（not_supported）；H3' 是事后提出的新假设，不得替代 H3",
+  "design": {
+    "injections_per_scenario": 10,
+    "injection_fractions": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "reference_fraction": 0.4,
+    "l1_primary_variant": "window6",
+    "l1_variants": [
+      "window24",
+      "window6",
+      "ewma6",
+      "cusum"
+    ],
+    "mean_shift_sigma": 1.5,
+    "variance_factor": 1.8
+  }
+}
