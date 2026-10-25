@@ -1,0 +1,70 @@
+{
+  "dataset": "UCI Metro Interstate Traffic Volume",
+  "target": "traffic_volume",
+  "frequency": "1h",
+  "ratios": {
+    "train": 0.5,
+    "val": 0.15,
+    "cal": 0.15,
+    "test": 0.2
+  },
+  "n_rows": 28972,
+  "segments": {
+    "train": {
+      "row_start": 0,
+      "row_end_exclusive": 14486,
+      "n_rows": 14486,
+      "start_ts": "2015-06-11 20:00:00",
+      "end_ts": "2017-02-04 09:00:00",
+      "n_imputed": 2229,
+      "n_missing": 0,
+      "usable_origins_h24": 258
+    },
+    "val": {
+      "row_start": 14486,
+      "row_end_exclusive": 18831,
+      "n_rows": 4345,
+      "start_ts": "2017-02-04 10:00:00",
+      "end_ts": "2017-08-04 10:00:00",
+      "n_imputed": 34,
+      "n_missing": 0,
+      "usable_origins_h24": 170
+    },
+    "cal": {
+      "row_start": 18831,
+      "row_end_exclusive": 23176,
+      "n_rows": 4345,
+      "start_ts": "2017-08-04 11:00:00",
+      "end_ts": "2018-02-01 11:00:00",
+      "n_imputed": 15,
+      "n_missing": 0,
+      "usable_origins_h24": 169
+    },
+    "test": {
+      "row_start": 23176,
+      "row_end_exclusive": 28972,
+      "n_rows": 5796,
+      "start_ts": "2018-02-01 12:00:00",
+      "end_ts": "2018-09-30 23:00:00",
+      "n_imputed": 17,
+      "n_missing": 0,
+      "usable_origins_h24": 231
+    }
+  },
+  "preprocessing": {
+    "duplicate_timestamps_aggregated": 7629,
+    "trimmed_before": "2012-10-02 09:00:00",
+    "trimmed_after": "2015-06-11 20:00:00",
+    "trim_rule": "剔除 2014-08-08~2015-06-11 的 10 个月连续断档及其之前的数据",
+    "gap_rule": "裁剪区间内部缺口全部时间线性插值，标记 is_imputed，评分时剔除",
+    "imputed_points": 2295,
+    "unfilled_missing": 0
+  },
+  "leakage_guard": {
+    "required_purge_hours": 48,
+    "cal_segment_end_ts": "2018-02-01 11:00:00",
+    "test_segment_start_ts": "2018-02-01 12:00:00",
+    "max_cal_origin_ts": "2018-01-30 11:00:00",
+    "pass": true
+  }
+}

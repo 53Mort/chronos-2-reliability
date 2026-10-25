@@ -1,0 +1,74 @@
+{
+  "target": "Global_active_power",
+  "frequency": "1h",
+  "ratios": {
+    "train": 0.5,
+    "val": 0.15,
+    "cal": 0.15,
+    "test": 0.2
+  },
+  "n_rows": 34589,
+  "segments": {
+    "train": {
+      "row_start": 0,
+      "row_end_exclusive": 17294,
+      "n_rows": 17294,
+      "start_ts": "2006-12-16 17:00:00",
+      "end_ts": "2008-12-06 06:00:00",
+      "n_imputed": 62,
+      "n_still_missing": 0
+    },
+    "val": {
+      "row_start": 17294,
+      "row_end_exclusive": 22482,
+      "n_rows": 5188,
+      "start_ts": "2008-12-06 07:00:00",
+      "end_ts": "2009-07-10 10:00:00",
+      "n_imputed": 54,
+      "n_still_missing": 0
+    },
+    "cal": {
+      "row_start": 22482,
+      "row_end_exclusive": 27670,
+      "n_rows": 5188,
+      "start_ts": "2009-07-10 11:00:00",
+      "end_ts": "2010-02-11 14:00:00",
+      "n_imputed": 66,
+      "n_still_missing": 0
+    },
+    "test": {
+      "row_start": 27670,
+      "row_end_exclusive": 34589,
+      "n_rows": 6919,
+      "start_ts": "2010-02-11 15:00:00",
+      "end_ts": "2010-11-26 21:00:00",
+      "n_imputed": 239,
+      "n_still_missing": 0
+    }
+  },
+  "preprocessing": {
+    "rule": "内部缺口全部做时间线性插值；插值点仅用于保证输入时间轴连续",
+    "rationale": "若要求 2048 小时上下文完全无缺失，单个长缺口会连带剔除其后约 85 个起点，导致校准段不足 100 个起点",
+    "gap_stats_train_hours": {
+      "count": 2,
+      "max": 61,
+      "p50": 31.0,
+      "p95": 58.0,
+      "p99": 60.4
+    },
+    "scoring_rule": "is_imputed=True 的点不参与任何指标计算，也不参与校准阈值估计",
+    "imputed_points": 421,
+    "imputed_ratio": 0.012171,
+    "unfilled_missing": 0
+  },
+  "leakage_guard": {
+    "required_purge_hours": 48,
+    "cal_segment_end_ts": "2010-02-11 14:00:00",
+    "test_segment_start_ts": "2010-02-11 15:00:00",
+    "max_cal_origin_ts": "2010-02-09 14:00:00",
+    "cal_origin_room_hours": 5139,
+    "cal_origin_capacity": 107,
+    "pass": true,
+    "rule": "校准段预测起点 t 必须满足 t + H < 测试段第一个起点；测试代码需断言"
+  }
+}
