@@ -1,0 +1,29 @@
+{
+  "split_file": "experiments/configs/splits.json",
+  "origins": 213,
+  "horizon": 24,
+  "origin_policy": "验证段内 stride=H，未来 H 步均为真实观测（非插值）",
+  "chronos": {
+    "model_id": "amazon/chronos-2",
+    "context_length": 2048,
+    "batch_size": 32,
+    "quantile_levels": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "device": "cuda"
+  },
+  "hgb": {
+    "features": "lag_1..lag_24, lag_168, hour(t+h), dow(t+h), is_weekend(t+h)",
+    "training": "每 24 个起点重训一次；训练窗口最多前 8760 小时；direct multi-step",
+    "params": {
+      "max_iter": 150,
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 31,
+      "random_state": 0
+    }
+  },
+  "seasonal_naive": "重复上一日同时刻的 24 个观测值",
+  "scoring": "is_imputed=True 的点不参与指标计算"
+}

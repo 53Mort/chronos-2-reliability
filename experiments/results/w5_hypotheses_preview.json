@@ -1,0 +1,68 @@
+{
+  "evidence_scope": "validation_dry_run",
+  "formal_verdict": "pending_test_segment_W6",
+  "note": "本节状态由验证段/校准段内部切分得到，仅用于检查判定代码是否按规则工作，不是论文结论",
+  "horizon": 24,
+  "H1": {
+    "hypothesis": "H1",
+    "status": "supported",
+    "observed": {
+      "coverage_raw": 0.8437
+    },
+    "rule": "主配置测试集原始 90% 区间覆盖率 < 0.85",
+    "evidence": "验证段原始覆盖率"
+  },
+  "H2": {
+    "hypothesis": "H2",
+    "status": "undetermined",
+    "reason": "可评估组合仅 1 个，少于 2，按预注册规则不作总体判定",
+    "combos": [
+      {
+        "name": "household/h=24 (cal-segment dry-run)",
+        "assessable": true,
+        "gap_reduction": 0.7684,
+        "width_increase": 0.0314,
+        "success": true
+      }
+    ],
+    "evidence": "仅 1 个组合进入评估，按预注册规则必然为 undetermined"
+  },
+  "H3": {
+    "hypothesis": "H3",
+    "status": "supported",
+    "reason": "2/3 个场景满足 L1 比 L2 提前 ≥ 12 步（需 2 个）",
+    "scenarios": [
+      {
+        "scenario": "均值上移",
+        "repeats": 3,
+        "l1_detected": 3,
+        "l2_detected": 0,
+        "l1_median_steps": 24.0,
+        "l2_median_steps": null,
+        "advance_steps": null,
+        "success": false
+      },
+      {
+        "scenario": "方差增大",
+        "repeats": 3,
+        "l1_detected": 3,
+        "l2_detected": 3,
+        "l1_median_steps": 72.0,
+        "l2_median_steps": 360.0,
+        "advance_steps": 288.0,
+        "success": true
+      },
+      {
+        "scenario": "均值+方差同时变化",
+        "repeats": 3,
+        "l1_detected": 3,
+        "l2_detected": 3,
+        "l1_median_steps": 72.0,
+        "l2_median_steps": 96.0,
+        "advance_steps": 24.0,
+        "success": true
+      }
+    ],
+    "evidence": "验证段合成漂移，3 场景 × 3 个注入起点"
+  }
+}

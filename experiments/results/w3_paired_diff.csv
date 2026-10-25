@@ -1,0 +1,3 @@
+contrast,metric,point,lo,hi,n_resamples
+Chronos2 - SeasonalNaive,mae,-0.2011,-0.2243,-0.1772,1000
+Chronos2 - HistGradientBoosting,mae,-0.0426,-0.0563,-0.0261,1000

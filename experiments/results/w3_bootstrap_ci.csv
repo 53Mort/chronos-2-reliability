@@ -1,0 +1,10 @@
+model,metric,point,lo,hi,block_len_origins,block_len_hours,n_resamples
+Chronos2,mae,0.4572,0.4299,0.4891,1,24,1000
+Chronos2,coverage,0.8437,0.8276,0.8594,1,24,1000
+Chronos2,width,1.8412,1.7824,1.8976,1,24,1000
+Chronos2,mae,0.4572,0.4286,0.4856,2,48,1000
+Chronos2,coverage,0.8437,0.8261,0.8594,2,48,1000
+Chronos2,width,1.8412,1.7695,1.9075,2,48,1000
+Chronos2,mae,0.4572,0.4244,0.4894,4,96,1000
+Chronos2,coverage,0.8437,0.8264,0.8611,4,96,1000
+Chronos2,width,1.8412,1.7608,1.9227,4,96,1000

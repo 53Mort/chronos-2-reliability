@@ -1,0 +1,18 @@
+{
+  "data": "data\\interim\\household_hourly.parquet",
+  "origins_per_config": 96,
+  "horizon": 24,
+  "split_ratios": {
+    "train": 0.5,
+    "val": 0.15,
+    "cal": 0.15,
+    "test": 0.2
+  },
+  "origin_policy": "验证段内 stride=horizon，窗口(context+H)无缺失，未做插值",
+  "cold_load_seconds_per_model": {
+    "amazon/chronos-2": 2.29,
+    "amazon/chronos-bolt-tiny": 1.7
+  },
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "torch": "2.5.1+cu121"
+}

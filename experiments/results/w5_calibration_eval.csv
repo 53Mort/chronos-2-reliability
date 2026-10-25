@@ -1,0 +1,3 @@
+stage,coverage,coverage_lo,coverage_hi,width,width_lo,width_hi,n_points,coverage_gap,gap_reduction,width_increase
+raw,0.8279,0.8039,0.851,1.9108,1.836,1.986,2040,0.0721,0.0,0.0
+calibrated,0.8833,0.8603,0.9049,1.9708,1.8961,2.0461,2040,0.0167,0.7684,0.0314

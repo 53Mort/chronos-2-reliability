@@ -1,0 +1,12 @@
+{
+  "horizon": 24,
+  "cal_start_ts": "2009-07-10 11:00:00",
+  "cal_end_ts": "2010-02-11 14:00:00",
+  "max_cal_origin_ts": "2010-02-10 14:00:00",
+  "last_cal_target_ts": "2010-02-11 14:00:00",
+  "test_start_ts": "2010-02-11 15:00:00",
+  "origin_truncation_hours": 24,
+  "target_gap_hours": 1,
+  "rule": "校准起点最多到 cal_end - H，因此校准分数对应的目标时间戳全部早于测试段第一个目标",
+  "pass": true
+}

@@ -1,0 +1,4 @@
+scenario,repeats,l1_detected,l2_detected,l1_median_steps,l2_median_steps,l1_false_alarm_mean,l2_false_alarm_mean
+均值上移,3,3,0,24.0,,0.0471,0.0353
+方差增大,3,3,3,72.0,360.0,0.0471,0.0353
+均值+方差同时变化,3,3,3,72.0,96.0,0.0471,0.0353

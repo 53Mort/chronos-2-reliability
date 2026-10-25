@@ -1,0 +1,19 @@
+{
+  "model_id": "amazon/chronos-2",
+  "device": "cuda",
+  "context_length": 2048,
+  "prediction_length": 24,
+  "load_seconds": 2.34,
+  "inference_seconds": 0.287,
+  "peak_vram_mb": 469.5,
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "sanity": {
+    "mae": 0.3831,
+    "coverage_h24": 0.8333,
+    "interval_width_mean": 1.2591,
+    "y_true_mean": 0.8312
+  },
+  "output_csv": "experiments\\results\\w0_smoke_predictions.csv"
+}

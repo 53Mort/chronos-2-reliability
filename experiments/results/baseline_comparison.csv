@@ -1,0 +1,4 @@
+model,n_origins,mae,rmse,n_points,coverage,width_mean,pinball_mean
+SeasonalNaive,213,0.6583,0.9448,5112,,,
+HistGradientBoosting,213,0.4998,0.6912,5112,,,
+Chronos2,213,0.4572,0.6774,5112,0.8437,1.8412,0.1189

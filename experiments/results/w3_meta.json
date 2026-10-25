@@ -1,0 +1,44 @@
+{
+  "stage": "W3",
+  "horizon": 24,
+  "segment": "val",
+  "n_origins": 213,
+  "origin_stride": 24,
+  "bootstrap": {
+    "method": "moving-block, resample origins",
+    "resamples": 1000,
+    "seed": 0,
+    "block_len_sensitivity_origins": [
+      1,
+      2,
+      4
+    ]
+  },
+  "chronos": {
+    "model_id": "amazon/chronos-2",
+    "context_length": 2048,
+    "batch_size": 32,
+    "quantile_levels": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "device": "cuda"
+  },
+  "test_segment_used": false,
+  "calibration": {
+    "alpha": 0.1,
+    "min_samples": 100,
+    "per_horizon": true
+  },
+  "outputs": [
+    "w3_predictions_val.parquet",
+    "w3_metrics_summary.csv",
+    "w3_metrics_by_horizon.csv",
+    "w3_bootstrap_ci.csv",
+    "w3_paired_diff.csv",
+    "w3_calibration_table.csv",
+    "w3_calibration_dryrun.csv",
+    "w3_purge_report.json"
+  ]
+}
